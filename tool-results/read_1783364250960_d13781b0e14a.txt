@@ -1,0 +1,520 @@
+     1→"use client";
+     2→
+     3→import { useState } from "react";
+     4→import { motion } from "framer-motion";
+     5→import {
+     6→  ArrowRight, Zap, ShoppingBag, ChevronRight, Truck, RefreshCw, ShieldCheck, Headphones,
+     7→  Flame, Check, Clock, Smartphone, Watch as WatchIcon, Laptop,
+     8→} from "lucide-react";
+     9→import { Button } from "@/components/ui/button";
+    10→import { Badge } from "@/components/ui/badge";
+    11→import { useRouter, useCart } from "@/lib/store";
+    12→import {
+    13→  siteInfo, categories, products, blogPosts, getFeaturedProducts, formatPrice,
+    14→} from "@/lib/data";
+    15→import { ProductCard } from "@/components/site/product-card";
+    16→
+    17→export function HomePage() {
+    18→  const navigate = useRouter((s) => s.navigate);
+    19→  const addItem = useCart((s) => s.addItem);
+    20→  const deals = getFeaturedProducts("deals");
+    21→  const popular = getFeaturedProducts("popular");
+    22→  const bestsellers = getFeaturedProducts("bestseller");
+    23→  const recentBlogs = blogPosts.slice(0, 3);
+    24→
+    25→  // Featured hero deal (Tissot 1853 — highest discount 27%)
+    26→  const heroDeal = products.find((p) => p.id === 8) || deals[0];
+    27→  const secondaryDeal = products.find((p) => p.id === 11) || deals[1];
+    28→
+    29→  // Top categories of the month (real from site)
+    30→  const topCats = [
+    31→    { name: "Mobile Phones", emoji: "📱", brands: ["i-Phone", "Vivo", "Oppo", "Realme", "Samsung"], cat: "mobile-phones", gradient: "from-blue-500/20 to-indigo-500/15" },
+    32→    { name: "Watches", emoji: "⌚", brands: ["Adimax", "Huawei", "Sonata", "Sveston", "Montrex"], cat: "watches", gradient: "from-amber-500/20 to-orange-500/15" },
+    33→    { name: "Laptop", emoji: "💻", brands: ["HP", "Walton", "Dell", "Lenovo", "ASUS"], cat: "laptops", gradient: "from-slate-500/20 to-zinc-500/15" },
+    34→  ];
+    35→
+    36→  const handleHeroBuyNow = () => {
+    37→    if (!heroDeal) return;
+    38→    addItem({ id: heroDeal.id, name: heroDeal.name, price: heroDeal.price, emoji: heroDeal.emoji, gradient: heroDeal.gradient, brand: heroDeal.brand });
+    39→    navigate("checkout");
+    40→  };
+    41→
+    42→  return (
+    43→    <>
+    44→      {/* PREMIUM HERO */}
+    45→      <section className="relative overflow-hidden">
+    46→        <div className="absolute inset-0 -z-10">
+    47→          <div className="absolute inset-0 bg-grid opacity-50" />
+    48→          <div className="absolute -top-32 right-0 h-[500px] w-[500px] rounded-full bg-gradient-to-br from-brand/20 to-flame/15 blur-3xl animate-pulse-soft" />
+    49→          <div className="absolute -bottom-32 -left-32 h-[500px] w-[500px] rounded-full bg-gradient-to-tr from-sky/15 to-brand/10 blur-3xl" />
+    50→        </div>
+    51→
+    52→        <div className="mx-auto max-w-7xl px-4 pt-10 sm:pt-14 lg:pt-20 pb-12 lg:pb-16">
+    53→          <div className="grid lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-12 items-center">
+    54→            {/* LEFT — Copy */}
+    55→            <motion.div
+    56→              initial={{ opacity: 0, x: -20 }}
+    57→              animate={{ opacity: 1, x: 0 }}
+    58→              transition={{ duration: 0.6 }}
+    59→              className="relative z-10 text-center lg:text-left"
+    60→            >
+    61→              {/* Trust pills */}
+    62→              <motion.div
+    63→                initial={{ opacity: 0, y: -10 }}
+    64→                animate={{ opacity: 1, y: 0 }}
+    65→                transition={{ duration: 0.4, delay: 0.1 }}
+    66→                className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-6"
+    67→              >
+    68→                <span className="inline-flex items-center gap-1.5 rounded-full bg-card border border-border/60 px-3 py-1.5 text-xs font-medium text-foreground/80 shadow-card">
+    69→                  <span className="relative flex h-2 w-2">
+    70→                    <span className="absolute inline-flex h-full w-full rounded-full bg-flame opacity-75 animate-ping" />
+    71→                    <span className="relative inline-flex h-2 w-2 rounded-full bg-flame" />
+    72→                  </span>
+    73→                  10% OFF Smart Watch
+    74→                </span>
+    75→                <span className="inline-flex items-center gap-1.5 rounded-full bg-card border border-border/60 px-3 py-1.5 text-xs font-medium text-foreground/80 shadow-card">
+    76→                  <ShieldCheck className="h-3 w-3 text-brand" /> 100% Genuine Products
+    77→                </span>
+    78→                <span className="inline-flex items-center gap-1.5 rounded-full bg-card border border-border/60 px-3 py-1.5 text-xs font-medium text-foreground/80 shadow-card">
+    79→                  <Headphones className="h-3 w-3 text-flame" /> 24/7 Support
+    80→                </span>
+    81→              </motion.div>
+    82→
+    83→              {/* Big headline */}
+    84→              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-foreground leading-[1.05] tracking-tight text-balance">
+    85→                Latest Gadgets.{" "}
+    86→                <span className="relative inline-block">
+    87→                  <span className="text-gradient-brand">Best Prices.</span>
+    88→                  <motion.svg
+    89→                    initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+    90→                    transition={{ duration: 1, delay: 0.8 }}
+    91→                    className="absolute -bottom-2 left-0 w-full h-3 text-flame"
+    92→                    viewBox="0 0 300 12" fill="none" preserveAspectRatio="none"
+    93→                  >
+    94→                    <motion.path d="M2 8 Q 75 2, 150 6 T 298 5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" fill="none" />
+    95→                  </motion.svg>
+    96→                </span>
+    97→                <br />
+    98→                <span className="text-foreground">Delivered fast.</span>
+    99→              </h1>
+   100→
+   101→              <motion.p
+   102→                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+   103→                transition={{ duration: 0.6, delay: 0.3 }}
+   104→                className="mt-6 text-base sm:text-lg text-foreground/70 max-w-xl mx-auto lg:mx-0 text-pretty leading-relaxed"
+   105→              >
+   106→                Bangladesh&apos;s trusted destination for{" "}
+   107→                <span className="font-semibold text-foreground">mobiles</span>,{" "}
+   108→                <span className="font-semibold text-foreground">laptops</span>,{" "}
+   109→                <span className="font-semibold text-foreground">smart watches</span>, cameras & home appliances. Genuine products, competitive prices, nationwide delivery.
+   110→              </motion.p>
+   111→
+   112→              {/* CTA buttons */}
+   113→              <motion.div
+   114→                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+   115→                transition={{ duration: 0.6, delay: 0.4 }}
+   116→                className="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start"
+   117→              >
+   118→                <Button size="lg" className="h-13 px-7 rounded-full bg-gradient-to-r from-brand to-brand-dark hover:opacity-90 text-white shadow-brand text-base font-medium group" onClick={() => navigate("shop")}>
+   119→                  <ShoppingBag className="mr-2 h-5 w-5" />
+   120→                  Shop All Products
+   121→                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+   122→                </Button>
+   123→                <Button size="lg" variant="outline" className="h-13 px-7 rounded-full border-2 border-border bg-card/60 backdrop-blur text-foreground hover:bg-secondary text-base font-medium" onClick={() => navigate("shop", { category: "watches" })}>
+   124→                  <WatchIcon className="mr-2 h-5 w-5 text-flame" />
+   125→                  Browse Watches
+   126→                </Button>
+   127→              </motion.div>
+   128→
+   129→              {/* Payment methods row */}
+   130→              <motion.div
+   131→                initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+   132→                transition={{ duration: 0.6, delay: 0.5 }}
+   133→                className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs text-muted-foreground"
+   134→              >
+   135→                <span className="uppercase tracking-wider">We accept:</span>
+   136→                {["bKash", "Nagad", "Rocket", "VISA", "Mastercard", "COD"].map((m) => (
+   137→                  <span key={m} className="font-semibold text-foreground/80">{m}</span>
+   138→                ))}
+   139→              </motion.div>
+   140→            </motion.div>
+   141→
+   142→            {/* RIGHT — Featured deal showcase */}
+   143→            <motion.div
+   144→              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+   145→              animate={{ opacity: 1, scale: 1, y: 0 }}
+   146→              transition={{ duration: 0.7, delay: 0.3 }}
+   147→              className="relative h-[480px] sm:h-[520px] lg:h-[560px]"
+   148→            >
+   149→              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[340px] w-[340px] rounded-full bg-gradient-to-br from-brand/25 to-flame/15 blur-3xl" />
+   150→              <motion.div
+   151→                animate={{ rotate: 360 }}
+   152→                transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+   153→                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[360px] w-[360px] rounded-full border-2 border-dashed border-brand/20"
+   154→              />
+   155→
+   156→              {/* Secondary card (behind, rotated) */}
+   157→              <motion.button
+   158→                onClick={() => navigate("product", { productId: secondaryDeal?.id || 11 })}
+   159→                animate={{ y: [0, -8, 0] }}
+   160→                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+   161→                className="absolute top-4 right-2 sm:right-6 z-10 w-44 sm:w-52 bg-card rounded-2xl p-4 shadow-soft border border-border/60 hover:shadow-brand transition-all text-left rotate-[6deg] hover:rotate-0"
+   162→              >
+   163→                <div className="flex items-start justify-between mb-2">
+   164→                  <div className="h-14 w-14 rounded-xl bg-gradient-to-br from-indigo-500/30 to-purple-500/20 flex items-center justify-center text-3xl">{secondaryDeal?.emoji || "🔊"}</div>
+   165→                  <Badge className="bg-flame/15 text-flame border-0 text-[10px]">Price Drop</Badge>
+   166→                </div>
+   167→                <div className="text-xs font-medium text-brand uppercase tracking-wider mb-1">Speakers</div>
+   168→                <h3 className="text-sm font-semibold text-foreground line-clamp-2 leading-snug min-h-[2.5rem]">{secondaryDeal?.name || "Fluence Minimal Speaker"}</h3>
+   169→                <div className="mt-2 flex items-baseline gap-1.5">
+   170→                  <span className="font-display text-lg font-bold text-gradient-brand">৳{formatPrice(secondaryDeal?.price || 1999)}</span>
+   171→                </div>
+   172→              </motion.button>
+   173→
+   174→              {/* Main featured deal card */}
+   175→              <motion.div
+   176→                animate={{ y: [0, -12, 0] }}
+   177→                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+   178→                className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 w-72 sm:w-80"
+   179→              >
+   180→                <div className="relative bg-card rounded-3xl overflow-hidden shadow-brand border border-border/60">
+   181→                  <div className="relative bg-gradient-to-r from-brand via-brand-dark to-flame px-5 py-3 flex items-center justify-between">
+   182→                    <div className="flex items-center gap-2 text-white">
+   183→                      <Flame className="h-4 w-4" fill="currentColor" />
+   184→                      <span className="font-display text-sm font-bold uppercase tracking-wider">Hot Deal</span>
+   185→                    </div>
+   186→                    <div className="flex items-center gap-1 text-white/90 text-xs font-medium">
+   187→                      <Clock className="h-3 w-3" /><span>Limited Time</span>
+   188→                    </div>
+   189→                  </div>
+   190→                  <div className={`relative h-44 bg-gradient-to-br ${heroDeal?.gradient || "from-zinc-700/30 to-slate-700/20"} flex items-center justify-center overflow-hidden`}>
+   191→                    <div className="absolute top-0 right-0 h-24 w-24 rounded-full border-2 border-dashed border-foreground/15" />
+   192→                    <div className="absolute bottom-0 left-0 h-16 w-16 rounded-full border border-foreground/10" />
+   193→                    <motion.div animate={{ rotate: [0, 5, -5, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} className="text-8xl drop-shadow-2xl select-none">{heroDeal?.emoji || "⌚"}</motion.div>
+   194→                    <div className="absolute top-3 left-3 bg-flame text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-flame">-{heroDeal?.tag?.replace("-", "") || "27%"}</div>
+   195→                  </div>
+   196→                  <div className="p-5">
+   197→                    <div className="flex items-center gap-1.5 mb-2">
+   198→                      <span className="text-base">⌚</span>
+   199→                      <span className="text-xs font-medium text-brand uppercase tracking-wider">{heroDeal?.brand || "Tissot"} Watch</span>
+   200→                    </div>
+   201→                    <h3 className="font-display text-base font-semibold text-foreground leading-snug line-clamp-2 mb-3">{heroDeal?.name || "Tissot 1853 Watch"}</h3>
+   202→                    <div className="flex flex-wrap gap-1.5 mb-4">
+   203→                      {["Genuine Product", "Best Price", "Fast Delivery"].map((feat) => (
+   204→                        <span key={feat} className="inline-flex items-center gap-1 text-[10px] font-medium text-foreground/70 bg-secondary px-2 py-0.5 rounded-full">
+   205→                          <Check className="h-2.5 w-2.5 text-brand" />{feat}
+   206→                        </span>
+   207→                      ))}
+   208→                    </div>
+   209→                    <div className="flex items-end justify-between gap-3">
+   210→                      <div>
+   211→                        <div className="text-xs text-muted-foreground line-through">৳{formatPrice(heroDeal?.oldPrice || 48000)}</div>
+   212→                        <div className="font-display text-2xl font-bold text-gradient-brand">৳{formatPrice(heroDeal?.price || 35000)}</div>
+   213→                      </div>
+   214→                      <Button onClick={handleHeroBuyNow} size="sm" className="h-10 px-4 rounded-full bg-gradient-to-r from-brand to-brand-dark hover:opacity-90 text-white text-sm font-semibold shadow-brand group">
+   215→                        Buy Now
+   216→                        <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+   217→                      </Button>
+   218→                    </div>
+   219→                  </div>
+   220→                </div>
+   221→              </motion.div>
+   222→
+   223→              {/* Floating sparkles */}
+   224→              <motion.div animate={{ y: [0, -10, 0], opacity: [0.5, 1, 0.5] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} className="absolute top-1/3 left-4 z-30 text-2xl">✨</motion.div>
+   225→              <motion.div animate={{ y: [0, 8, 0], opacity: [0.5, 1, 0.5] }} transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }} className="absolute bottom-1/3 right-4 z-30 text-xl">⚡</motion.div>
+   226→            </motion.div>
+   227→          </div>
+   228→        </div>
+   229→
+   230→        {/* Marquee strip */}
+   231→        <div className="relative overflow-hidden border-y border-border/60 bg-gradient-to-r from-brand/5 via-flame/5 to-sky/5 py-3">
+   232→          <motion.div animate={{ x: ["0%", "-50%"] }} transition={{ duration: 30, repeat: Infinity, ease: "linear" }} className="flex gap-8 whitespace-nowrap">
+   233→            {[...Array(2)].map((_, dup) => (
+   234→              <div key={dup} className="flex gap-8 items-center">
+   235→                {[
+   236→                  { icon: Smartphone, text: "Latest Mobile Phones" },
+   237→                  { icon: WatchIcon, text: "Smart & Wrist Watches" },
+   238→                  { icon: Laptop, text: "Laptops & Accessories" },
+   239→                  { icon: Zap, text: "Fast Nationwide Delivery" },
+   240→                  { icon: ShieldCheck, text: "100% Genuine Products" },
+   241→                  { icon: Truck, text: "bKash • Nagad • Rocket" },
+   242→                  { icon: RefreshCw, text: "Easy Returns" },
+   243→                  { icon: Headphones, text: "24/7 Customer Support" },
+   244→                ].map((item, i) => (
+   245→                  <div key={`${dup}-${i}`} className="flex items-center gap-2 text-sm font-medium text-foreground/70">
+   246→                    <item.icon className="h-4 w-4 text-brand" /><span>{item.text}</span>
+   247→                    <span className="text-flame ml-4">•</span>
+   248→                  </div>
+   249→                ))}
+   250→              </div>
+   251→            ))}
+   252→          </motion.div>
+   253→        </div>
+   254→      </section>
+   255→
+   256→      {/* TRUST BADGES */}
+   257→      <section className="relative z-10 py-8">
+   258→        <div className="mx-auto max-w-7xl px-4">
+   259→          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+   260→            {[
+   261→              { icon: Truck, title: "Fast Delivery", desc: "For our all orders", color: "text-brand", bg: "bg-brand/10" },
+   262→              { icon: RefreshCw, title: "Instant Returns", desc: "If goods have problems", color: "text-flame", bg: "bg-flame/10" },
+   263→              { icon: ShieldCheck, title: "Secure Payment", desc: "100% secure payment", color: "text-mint", bg: "bg-mint/10" },
+   264→              { icon: Headphones, title: "24/7 Support", desc: "Dedicated support team", color: "text-sky", bg: "bg-sky/10" },
+   265→            ].map((feature, i) => (
+   266→              <motion.div
+   267→                key={feature.title}
+   268→                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+   269→                viewport={{ once: true, margin: "-50px" }}
+   270→                transition={{ duration: 0.4, delay: i * 0.08 }}
+   271→                className="group bg-card rounded-2xl p-4 sm:p-6 shadow-card border border-border/60 hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex items-center gap-3"
+   272→              >
+   273→                <div className={`inline-flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl ${feature.bg} ${feature.color} group-hover:scale-110 transition-transform`}>
+   274→                  <feature.icon className="h-5 w-5 sm:h-6 sm:w-6" />
+   275→                </div>
+   276→                <div className="min-w-0">
+   277→                  <h3 className="font-display text-sm sm:text-base font-semibold text-foreground leading-tight">{feature.title}</h3>
+   278→                  <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 leading-relaxed truncate">{feature.desc}</p>
+   279→                </div>
+   280→              </motion.div>
+   281→            ))}
+   282→          </div>
+   283→        </div>
+   284→      </section>
+   285→
+   286→      {/* TOP CATEGORIES OF THE MONTH */}
+   287→      <section className="py-12 sm:py-16">
+   288→        <div className="mx-auto max-w-7xl px-4">
+   289→          <div className="text-center max-w-2xl mx-auto mb-10">
+   290→            <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-brand mb-3">Browse Categories</span>
+   291→            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">Top Categories Of The Month</h2>
+   292→          </div>
+   293→          <div className="grid sm:grid-cols-3 gap-5">
+   294→            {topCats.map((cat, i) => (
+   295→              <motion.button
+   296→                key={cat.name}
+   297→                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+   298→                viewport={{ once: true }}
+   299→                transition={{ duration: 0.5, delay: i * 0.1 }}
+   300→                onClick={() => navigate("shop", { category: cat.cat })}
+   301→                className="group relative overflow-hidden bg-card rounded-3xl border border-border/60 hover:border-brand/40 p-6 transition-all hover:-translate-y-1 hover:shadow-soft text-left"
+   302→              >
+   303→                <div className={`absolute -top-8 -right-8 h-28 w-28 rounded-full bg-gradient-to-br ${cat.gradient} opacity-60 group-hover:scale-150 transition-transform duration-500`} />
+   304→                <div className="relative z-10">
+   305→                  <div className="flex items-center justify-between mb-4">
+   306→                    <div className="text-5xl group-hover:scale-110 transition-transform duration-300 inline-block">{cat.emoji}</div>
+   307→                    <div className="h-9 w-9 rounded-full bg-secondary group-hover:bg-brand group-hover:text-white text-foreground flex items-center justify-center transition-all duration-300 group-hover:rotate-45">
+   308→                      <ArrowRight className="h-4 w-4" />
+   309→                    </div>
+   310→                  </div>
+   311→                  <h3 className="font-display text-xl font-semibold text-foreground mb-3">{cat.name}</h3>
+   312→                  <div className="flex flex-wrap gap-1.5">
+   313→                    {cat.brands.map((brand) => (
+   314→                      <span key={brand} className="text-[11px] px-2 py-0.5 rounded-full bg-secondary text-foreground/70">{brand}</span>
+   315→                    ))}
+   316→                  </div>
+   317→                </div>
+   318→              </motion.button>
+   319→            ))}
+   320→          </div>
+   321→        </div>
+   322→      </section>
+   323→
+   324→      {/* DEALS OF THE DAY */}
+   325→      <section className="py-12 sm:py-16 bg-gradient-to-b from-secondary/30 to-background">
+   326→        <div className="mx-auto max-w-7xl px-4">
+   327→          <div className="flex items-end justify-between gap-6 mb-8">
+   328→            <div>
+   329→              <div className="flex items-center gap-2 mb-3">
+   330→                <Flame className="h-5 w-5 text-flame" fill="currentColor" />
+   331→                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-flame">Ends in</span>
+   332→              </div>
+   333→              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">Deals of the Day</h2>
+   334→            </div>
+   335→            <Button variant="outline" onClick={() => navigate("shop")} className="rounded-full border-border hover:bg-secondary text-sm font-medium group hidden sm:inline-flex">
+   336→              View All<ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+   337→            </Button>
+   338→          </div>
+   339→          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+   340→            {deals.slice(0, 8).map((product, i) => (
+   341→              <ProductCard key={product.id} product={product} index={i} />
+   342→            ))}
+   343→          </div>
+   344→        </div>
+   345→      </section>
+   346→
+   347→      {/* PROMO BANNERS */}
+   348→      <section className="py-12">
+   349→        <div className="mx-auto max-w-7xl px-4">
+   350→          <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
+   351→            {/* Electrolux Washing Machine */}
+   352→            <motion.div
+   353→              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+   354→              viewport={{ once: true }}
+   355→              className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600/90 to-teal-600/80 p-6 sm:p-8 min-h-[240px] flex flex-col justify-between group cursor-pointer hover:shadow-soft transition-all"
+   356→              onClick={() => navigate("shop", { category: "home-appliances" })}
+   357→            >
+   358→              <div className="absolute -bottom-8 -right-8 text-8xl opacity-30 group-hover:scale-110 transition-transform">🌀</div>
+   359→              <div className="relative z-10">
+   360→                <span className="inline-block text-xs font-semibold uppercase tracking-wider text-white/80 mb-2">Home Appliances</span>
+   361→                <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">Electrolux Washing Machine</h3>
+   362→              </div>
+   363→              <span className="relative z-10 mt-6 inline-flex items-center gap-2 self-start bg-white text-foreground font-medium text-sm px-5 py-2.5 rounded-full group-hover:gap-3 transition-all">
+   364→                Shop Now
+   365→                <ArrowRight className="h-4 w-4" />
+   366→              </span>
+   367→            </motion.div>
+   368→            {/* GoPro Camera */}
+   369→            <motion.div
+   370→              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+   371→              viewport={{ once: true }}
+   372→              transition={{ delay: 0.1 }}
+   373→              className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-rose-600/90 to-orange-600/80 p-6 sm:p-8 min-h-[240px] flex flex-col justify-between group cursor-pointer hover:shadow-soft transition-all"
+   374→              onClick={() => navigate("shop", { category: "cameras" })}
+   375→            >
+   376→              <div className="absolute -bottom-8 -right-8 text-8xl opacity-30 group-hover:scale-110 transition-transform">📷</div>
+   377→              <div className="relative z-10">
+   378→                <div className="flex items-center gap-2 mb-2">
+   379→                  <span className="inline-block text-xs font-semibold uppercase tracking-wider text-white/80">Cameras</span>
+   380→                  <Badge className="bg-white text-foreground border-0 text-[10px]">SALE 20% OFF</Badge>
+   381→                </div>
+   382→                <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">GoPro Camera</h3>
+   383→                <p className="text-sm text-white/85 mt-1">Capture every adventure</p>
+   384→              </div>
+   385→              <span className="relative z-10 mt-6 inline-flex items-center gap-2 self-start bg-white text-foreground font-medium text-sm px-5 py-2.5 rounded-full group-hover:gap-3 transition-all">
+   386→                Shop Now
+   387→                <ArrowRight className="h-4 w-4" />
+   388→              </span>
+   389→            </motion.div>
+   390→          </div>
+   391→        </div>
+   392→      </section>
+   393→
+   394→      {/* BEST SELLERS */}
+   395→      {bestsellers.length > 0 && (
+   396→        <section className="py-12 sm:py-16">
+   397→          <div className="mx-auto max-w-7xl px-4">
+   398→            <div className="flex items-end justify-between gap-6 mb-8">
+   399→              <div>
+   400→                <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-brand mb-3">Trending</span>
+   401→                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">Best Sellers</h2>
+   402→              </div>
+   403→              <Button variant="outline" onClick={() => navigate("shop")} className="rounded-full border-border hover:bg-secondary text-sm font-medium group hidden sm:inline-flex">
+   404→                View All<ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+   405→              </Button>
+   406→            </div>
+   407→            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+   408→              {bestsellers.slice(0, 4).map((product, i) => (
+   409→                <ProductCard key={product.id} product={product} index={i} />
+   410→              ))}
+   411→            </div>
+   412→          </div>
+   413→        </section>
+   414→      )}
+   415→
+   416→      {/* BLOG PREVIEW */}
+   417→      <section className="py-12 sm:py-16 bg-gradient-to-b from-background to-secondary/30">
+   418→        <div className="mx-auto max-w-7xl px-4">
+   419→          <div className="flex items-end justify-between gap-6 mb-8">
+   420→            <div>
+   421→              <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-brand mb-3">Latest</span>
+   422→              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">From Our Blog</h2>
+   423→            </div>
+   424→            <Button variant="outline" onClick={() => navigate("blog")} className="rounded-full border-border hover:bg-secondary text-sm font-medium group hidden sm:inline-flex">
+   425→              View All<ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+   426→            </Button>
+   427→          </div>
+   428→          <div className="grid md:grid-cols-3 gap-5 sm:gap-6">
+   429→            {recentBlogs.map((post, i) => (
+   430→              <motion.button
+   431→                key={post.id}
+   432→                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+   433→                viewport={{ once: true }}
+   434→                transition={{ duration: 0.4, delay: i * 0.08 }}
+   435→                onClick={() => navigate("blog-single", { blogId: post.id })}
+   436→                className="group bg-card rounded-2xl overflow-hidden border border-border/60 shadow-card hover:shadow-soft transition-all hover:-translate-y-1 flex flex-col text-left"
+   437→              >
+   438→                <div className={`relative h-44 bg-gradient-to-br ${post.gradient} flex items-center justify-center overflow-hidden`}>
+   439→                  <span className="text-6xl drop-shadow-lg group-hover:scale-110 transition-transform duration-500">{post.emoji}</span>
+   440→                  <Badge className="absolute top-3 left-3 bg-card/90 text-foreground border-0 text-[10px] font-semibold">{post.category}</Badge>
+   441→                </div>
+   442→                <div className="p-5 flex-1 flex flex-col">
+   443→                  <div className="text-xs text-muted-foreground mb-2">{post.date} by {post.author}</div>
+   444→                  <h3 className="font-display text-base font-semibold text-foreground leading-tight line-clamp-2 group-hover:text-brand transition-colors">{post.title}</h3>
+   445→                  <p className="mt-2 text-sm text-muted-foreground line-clamp-2 flex-1">{post.excerpt}</p>
+   446→                  <span className="mt-3 text-sm font-medium text-brand inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+   447→                    Read More<ArrowRight className="h-3.5 w-3.5" />
+   448→                  </span>
+   449→                </div>
+   450→              </motion.button>
+   451→            ))}
+   452→          </div>
+   453→        </div>
+   454→      </section>
+   455→
+   456→      {/* NEWSLETTER */}
+   457→      <NewsletterSection />
+   458→    </>
+   459→  );
+   460→}
+   461→
+   462→function NewsletterSection() {
+   463→  const [email, setEmail] = useState("");
+   464→  const [subscribed, setSubscribed] = useState(false);
+   465→  const handleSubmit = (e: React.FormEvent) => {
+   466→    e.preventDefault();
+   467→    if (email) {
+   468→      setSubscribed(true);
+   469→      setEmail("");
+   470→      setTimeout(() => setSubscribed(false), 4000);
+   471→    }
+   472→  };
+   473→  return (
+   474→    <section className="py-12 sm:py-16">
+   475→      <div className="mx-auto max-w-7xl px-4">
+   476→        <motion.div
+   477→          initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }}
+   478→          viewport={{ once: true }}
+   479→          transition={{ duration: 0.5 }}
+   480→          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand via-brand-dark to-flame p-8 sm:p-12 lg:p-16 shadow-brand"
+   481→        >
+   482→          <div className="absolute inset-0 bg-grid opacity-15" />
+   483→          <div className="absolute top-8 right-8 text-7xl opacity-20 select-none">📱</div>
+   484→          <div className="absolute bottom-8 left-8 text-5xl opacity-15 select-none">⚡</div>
+   485→          <div className="relative grid lg:grid-cols-2 gap-8 items-center">
+   486→            <div className="text-center lg:text-left">
+   487→              <span className="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur px-4 py-1.5 text-sm font-medium text-white mb-5">
+   488→                <Zap className="h-4 w-4" /><span>Exclusive deals & tech news</span>
+   489→              </span>
+   490→              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight text-balance">
+   491→                Join the Myflashfilebd community
+   492→              </h2>
+   493→              <p className="mt-4 text-base sm:text-lg text-white/90 max-w-lg text-pretty">
+   494→                Subscribe to get notified about flash deals, new arrivals, and exclusive gadget discounts.
+   495→              </p>
+   496→            </div>
+   497→            <div className="lg:justify-end">
+   498→              {subscribed ? (
+   499→                <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="bg-white/95 backdrop-blur rounded-2xl p-6 text-center max-w-md mx-auto lg:ml-auto">
+   500→                  <div className="h-14 w-14 rounded-full bg-mint/15 text-mint flex items-center justify-center mx-auto mb-3">
+   501→                    <Check className="h-7 w-7" />
+   502→                  </div>
+   503→                  <h3 className="font-display text-xl font-semibold text-foreground mb-1">Subscribed! 🎉</h3>
+   504→                  <p className="text-sm text-muted-foreground">Thanks for joining! Watch your inbox for exclusive deals.</p>
+   505→                </motion.div>
+   506→              ) : (
+   507→                <form className="flex flex-col sm:flex-row gap-3 lg:justify-end" onSubmit={handleSubmit}>
+   508→                  <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter your email address"
+   509→                    className="h-13 px-5 rounded-full bg-white/95 backdrop-blur text-foreground placeholder:text-muted-foreground border-0 outline-none focus:ring-4 focus:ring-white/30 min-w-0 sm:min-w-[280px] lg:min-w-[300px] text-sm font-medium" aria-label="Email address" />
+   510→                  <Button type="submit" className="h-13 px-7 rounded-full bg-foreground hover:bg-foreground/90 text-background text-sm font-semibold whitespace-nowrap">Subscribe Now</Button>
+   511→                </form>
+   512→              )}
+   513→            </div>
+   514→          </div>
+   515→        </motion.div>
+   516→      </div>
+   517→    </section>
+   518→  );
+   519→}
+   520→

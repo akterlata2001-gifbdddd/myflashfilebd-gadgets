@@ -1,0 +1,444 @@
+     1→     1→// ===== Site Info (from myflashfilebd.com) =====
+     2→     2→export const siteInfo = {
+     3→     3→  name: "Myflashfilebd.com",
+     4→     4→  tagline: "Your Ultimate Destination for the Latest Gadgets and Accessories",
+     5→     5→  heroTitle: "Buy Mobile, Laptop & Smart Watch Online in Bangladesh",
+     6→     6→  email: "info@myflashfilebd.com",
+     7→     7→  website: "www.myflashfilebd.com",
+     8→     8→  location: "Dhaka, Bangladesh",
+     9→     9→  supportHours: "Saturday – Thursday, 9:00 AM – 8:00 PM (BST)",
+    10→    10→  copyright: "©2026 All rights reserved by myflashfilebd.com",
+    11→    11→  poweredBy: "markethrive.com",
+    12→    12→  aboutBlurb:
+    13→    13→    "Bangladesh's trusted online destination for the latest gadgets, electronics, and accessories. We are a passionate team of tech enthusiasts dedicated to bringing you the best products at the most competitive prices across Bangladesh.",
+    14→    14→};
+    15→    15→
+    16→    16→// ===== Trust badges =====
+    17→    17→export const trustBadges = [
+    18→    18→  { icon: "Truck", title: "Fast Delivery", desc: "For our all orders" },
+    19→    19→  { icon: "RefreshCw", title: "Instant Returns", desc: "If goods have problems" },
+    20→    20→  { icon: "ShieldCheck", title: "Secure Payment", desc: "100% secure payment" },
+    21→    21→  { icon: "Headphones", title: "24/7 Support", desc: "Dedicated support team" },
+    22→    22→];
+    23→    23→
+    24→    24→// ===== Categories (from myflashfilebd.com nav) =====
+    25→    25→export type Category = {
+    26→    26→  id: string;
+    27→    27→  name: string;
+    28→    28→  desc: string;
+    29→    29→  emoji: string;
+    30→    30→  color: string;
+    31→    31→  brands: string[];
+    32→    32→};
+    33→    33→
+    34→    34→export const categories: Category[] = [
+    35→    35→  { id: "mobile-phones", name: "Mobile Phones", desc: "Latest smartphones", emoji: "📱", color: "from-blue-500/20 to-indigo-500/15", brands: ["i-Phone", "Vivo", "Oppo", "Realme", "Samsung"] },
+    36→    36→  { id: "watches", name: "Watches", desc: "Smart & wrist watches", emoji: "⌚", color: "from-amber-500/20 to-orange-500/15", brands: ["Adimax", "Casio", "Citizen", "Colmi", "Curren", "Fossil", "Huawei", "Kospet", "Lasika", "Mibro", "Montrex", "Seiko", "Skmei", "Sonata", "Sveston", "Tissot", "Zeblaze"] },
+    37→    37→  { id: "laptops", name: "Laptops", desc: "Top brands with warranty", emoji: "💻", color: "from-slate-500/20 to-zinc-500/15", brands: ["HP", "Walton", "Dell", "Lenovo", "ASUS"] },
+    38→    38→  { id: "cameras", name: "Cameras", desc: "DSLR & action cameras", emoji: "📷", color: "from-rose-500/20 to-pink-500/15", brands: ["GoPro", "Canon", "Nikon"] },
+    39→    39→  { id: "home-appliances", name: "Home Appliances", desc: "AC, fridge, washing machine", emoji: "🏠", color: "from-emerald-500/20 to-teal-500/15", brands: ["Electrolux", "Walton", "Samsung"] },
+    40→    40→  { id: "tablets", name: "Tablets", desc: "Work & entertainment", emoji: "📟", color: "from-purple-500/20 to-violet-500/15", brands: ["Samsung", "Apple", "Lenovo"] },
+    41→    41→  { id: "laptop-accessories", name: "Laptop Accessories", desc: "Add-ons for laptops", emoji: "⌨️", color: "from-cyan-500/20 to-blue-500/15", brands: ["Logitech", "HP", "Dell"] },
+    42→    42→  { id: "phone-accessories", name: "Phone Accessories", desc: "Chargers, cases & more", emoji: "🔌", color: "from-orange-500/20 to-amber-500/15", brands: ["Anker", "Samsung", "Apple"] },
+    43→    43→];
+    44→    44→
+    45→    45→export function getCategoryById(id: string) {
+    46→    46→  return categories.find((c) => c.id === id);
+    47→    47→}
+    48→    48→
+    49→    49→// ===== Products (real products from myflashfilebd.com deals) =====
+    50→    50→export type Product = {
+    51→    51→  id: number;
+    52→    52→  name: string;
+    53→    53→  categoryId: string;
+    54→    54→  price: number;
+    55→    55→  oldPrice?: number;
+    56→    56→  rating: number;
+    57→    57→  reviews: number;
+    58→    58→  emoji: string;
+    59→    59→  gradient: string;
+    60→    60→  tag?: string;
+    61→    61→  badge?: string;
+    62→    62→  featured?: "deals" | "popular" | "bestseller" | "new";
+    63→    63→  brand?: string;
+    64→    64→};
+    65→    65→
+    66→    66→export const products: Product[] = [
+    67→    67→  // === Deals of the day (real products from myflashfilebd.com) ===
+    68→    68→  { id: 1, name: "Townsman Automatic Black Steel Watch", categoryId: "watches", brand: "Townsman", price: 29000, oldPrice: 30489, rating: 0, reviews: 0, emoji: "⌚", gradient: "from-slate-700/30 to-zinc-700/20", tag: "-5%", featured: "deals" },
+    69→    69→  { id: 2, name: "SKMEI 1787", categoryId: "watches", brand: "SKMEI", price: 1500, oldPrice: 1780, rating: 0, reviews: 0, emoji: "⌚", gradient: "from-blue-600/30 to-indigo-600/20", tag: "-16%", featured: "deals" },
+    70→    70→  { id: 3, name: "Colmi C61 Smart Watch", categoryId: "watches", brand: "Colmi", price: 2000, oldPrice: 2290, rating: 0, reviews: 0, emoji: "⌚", gradient: "from-emerald-500/30 to-teal-500/20", tag: "-13%", featured: "deals" },
+    71→    71→  { id: 4, name: "COLMI C60 Smart Watch", categoryId: "watches", brand: "Colmi", price: 2200, oldPrice: 2450, rating: 0, reviews: 0, emoji: "⌚", gradient: "from-rose-500/30 to-pink-500/20", tag: "-10%", featured: "deals" },
+    72→    72→  { id: 5, name: "Casio F91W Digital Watch – Best Price in Bangladesh", categoryId: "watches", brand: "Casio", price: 1500, oldPrice: 1750, rating: 0, reviews: 0, emoji: "⌚", gradient: "from-amber-500/30 to-yellow-500/20", tag: "-14%", featured: "deals" },
+    73→    73→  { id: 6, name: "Zeblaze GTS 3 Smart Watch", categoryId: "watches", brand: "Zeblaze", price: 1250, oldPrice: 1450, rating: 0, reviews: 0, emoji: "⌚", gradient: "from-purple-500/30 to-violet-500/20", tag: "-14%", featured: "deals" },
+    74→    74→  { id: 7, name: "Mibro Lite 2 Smart Watch", categoryId: "watches", brand: "Mibro", price: 6000, oldPrice: 6500, rating: 0, reviews: 0, emoji: "⌚", gradient: "from-cyan-500/30 to-blue-500/20", tag: "-8%", featured: "deals" },
+    75→    75→  { id: 8, name: "Tissot 1853 Watch", categoryId: "watches", brand: "Tissot", price: 35000, oldPrice: 48000, rating: 0, reviews: 0, emoji: "⌚", gradient: "from-zinc-700/30 to-slate-700/20", tag: "-27%", featured: "deals" },
+    76→    76→  { id: 9, name: "Seiko 5 Automatic 21 Jewels", categoryId: "watches", brand: "Seiko", price: 19450, oldPrice: 19650, rating: 0, reviews: 0, emoji: "⌚", gradient: "from-stone-600/30 to-amber-700/20", tag: "-1%", featured: "deals" },
+    77→    77→  { id: 10, name: "Kospet Tank T2 Smart Watch", categoryId: "watches", brand: "Kospet", price: 5400, oldPrice: 5800, rating: 0, reviews: 0, emoji: "⌚", gradient: "from-orange-600/30 to-red-600/20", tag: "-7%", featured: "deals" },
+    78→    78→
+    79→    79→  // === Hero/promo products ===
+    80→    80→  { id: 11, name: "Fluence Minimal Speaker", categoryId: "home-appliances", brand: "Fluence", price: 1999, rating: 0, reviews: 0, emoji: "🔊", gradient: "from-indigo-500/30 to-purple-500/20", tag: "Price Drop", featured: "popular" },
+    81→    81→  { id: 12, name: "GoPro Camera (SALE 20% OFF)", categoryId: "cameras", brand: "GoPro", price: 28500, oldPrice: 35600, rating: 0, reviews: 0, emoji: "📷", gradient: "from-rose-500/30 to-orange-500/20", tag: "-20%", featured: "popular" },
+    82→    82→  { id: 13, name: "Electrolux Washing Machine", categoryId: "home-appliances", brand: "Electrolux", price: 45599, rating: 0, reviews: 0, emoji: "🌀", gradient: "from-emerald-500/30 to-teal-500/20", featured: "popular" },
+    83→    83→
+    84→    84→  // === Mobile Phones ===
+    85→    85→  { id: 14, name: "iPhone 15 Pro Max 256GB", categoryId: "mobile-phones", brand: "i-Phone", price: 159999, oldPrice: 165000, rating: 0, reviews: 0, emoji: "📱", gradient: "from-slate-500/30 to-zinc-500/20", tag: "-3%", featured: "bestseller" },
+    86→    86→  { id: 15, name: "Samsung Galaxy S24 Ultra", categoryId: "mobile-phones", brand: "Samsung", price: 134999, rating: 0, reviews: 0, emoji: "📱", gradient: "from-blue-600/30 to-indigo-600/20", featured: "bestseller" },
+    87→    87→  { id: 16, name: "Vivo V30 Pro", categoryId: "mobile-phones", brand: "Vivo", price: 44999, oldPrice: 46999, rating: 0, reviews: 0, emoji: "📱", gradient: "from-purple-500/30 to-violet-500/20", tag: "-4%", featured: "new" },
+    88→    88→  { id: 17, name: "Oppo Reno 11 F 5G", categoryId: "mobile-phones", brand: "Oppo", price: 39999, rating: 0, reviews: 0, emoji: "📱", gradient: "from-emerald-500/30 to-green-500/20", featured: "new" },
+    89→    89→  { id: 18, name: "Realme 12 Pro+ 5G", categoryId: "mobile-phones", brand: "Realme", price: 34999, oldPrice: 36999, rating: 0, reviews: 0, emoji: "📱", gradient: "from-yellow-500/30 to-amber-500/20", tag: "-5%", featured: "new" },
+    90→    90→
+    91→    91→  // === Laptops ===
+    92→    92→  { id: 19, name: "HP Pavilion 15 Laptop (i7, 16GB, 512GB SSD)", categoryId: "laptops", brand: "HP", price: 89999, oldPrice: 95000, rating: 0, reviews: 0, emoji: "💻", gradient: "from-blue-500/30 to-cyan-500/20", tag: "-5%", featured: "bestseller" },
+    93→    93→  { id: 20, name: "ASUS VivoBook 15 (i5, 8GB, 256GB SSD)", categoryId: "laptops", brand: "ASUS", price: 62999, rating: 0, reviews: 0, emoji: "💻", gradient: "from-rose-500/30 to-pink-500/20", featured: "new" },
+    94→    94→  { id: 21, name: "Dell Inspiron 14 (i5, 16GB, 512GB SSD)", categoryId: "laptops", brand: "Dell", price: 72999, oldPrice: 75000, rating: 0, reviews: 0, emoji: "💻", gradient: "from-slate-600/30 to-zinc-600/20", tag: "-3%", featured: "new" },
+    95→    95→  { id: 22, name: "Lenovo IdeaPad Slim 3 (i3, 8GB, 256GB SSD)", categoryId: "laptops", brand: "Lenovo", price: 48999, rating: 0, reviews: 0, emoji: "💻", gradient: "from-indigo-500/30 to-purple-500/20", featured: "new" },
+    96→    96→  { id: 23, name: "Walton Tamarind LX14 (i5, 8GB, 256GB SSD)", categoryId: "laptops", brand: "Walton", price: 44999, oldPrice: 46999, rating: 0, reviews: 0, emoji: "💻", gradient: "from-teal-500/30 to-emerald-500/20", tag: "-4%", featured: "new" },
+    97→    97→
+    98→    98→  // === Extra watches ===
+    99→    99→  { id: 24, name: "Huawei Watch GT 4", categoryId: "watches", brand: "Huawei", price: 18999, oldPrice: 19999, rating: 0, reviews: 0, emoji: "⌚", gradient: "from-stone-500/30 to-amber-600/20", tag: "-5%", featured: "new" },
+   100→   100→  { id: 25, name: "Fossil Gen 6 Smartwatch", categoryId: "watches", brand: "Fossil", price: 24500, rating: 0, reviews: 0, emoji: "⌚", gradient: "from-orange-500/30 to-amber-600/20", featured: "new" },
+   101→   101→  { id: 26, name: "Sonata Analog Watch", categoryId: "watches", brand: "Sonata", price: 1299, oldPrice: 1499, rating: 0, reviews: 0, emoji: "⌚", gradient: "from-zinc-500/30 to-slate-500/20", tag: "-13%", featured: "new" },
+   102→   102→  { id: 27, name: "Sveston Watch Price in Bangladesh", categoryId: "watches", brand: "Sveston", price: 4500, rating: 0, reviews: 0, emoji: "⌚", gradient: "from-amber-600/30 to-yellow-700/20", featured: "new" },
+   103→   103→  { id: 28, name: "Citizen Eco-Drive Watch", categoryId: "watches", brand: "Citizen", price: 18500, oldPrice: 19500, rating: 0, reviews: 0, emoji: "⌚", gradient: "from-slate-600/30 to-zinc-700/20", tag: "-5%", featured: "new" },
+   104→   104→
+   105→   105→  // === Tablets ===
+   106→   106→  { id: 29, name: "Samsung Galaxy Tab S9 FE", categoryId: "tablets", brand: "Samsung", price: 44999, rating: 0, reviews: 0, emoji: "📟", gradient: "from-blue-500/30 to-indigo-500/20", featured: "new" },
+   107→   107→  { id: 30, name: "Apple iPad 10th Gen 64GB WiFi", categoryId: "tablets", brand: "Apple", price: 49999, oldPrice: 52000, rating: 0, reviews: 0, emoji: "📟", gradient: "from-zinc-400/30 to-slate-500/20", tag: "-4%", featured: "new" },
+   108→   108→
+   109→   109→  // === Accessories ===
+   110→   110→  { id: 31, name: "Logitech Wireless Mouse M331", categoryId: "laptop-accessories", brand: "Logitech", price: 899, oldPrice: 999, rating: 0, reviews: 0, emoji: "🖱️", gradient: "from-cyan-500/30 to-blue-500/20", tag: "-10%", featured: "new" },
+   111→   111→  { id: 32, name: "Anker PowerPort III 65W Charger", categoryId: "phone-accessories", brand: "Anker", price: 3299, rating: 0, reviews: 0, emoji: "🔌", gradient: "from-orange-500/30 to-amber-500/20", featured: "new" },
+   112→   112→];
+   113→   113→
+   114→   114→export function getProductById(id: number) {
+   115→   115→  return products.find((p) => p.id === id);
+   116→   116→}
+   117→   117→export function getProductsByCategory(categoryId: string) {
+   118→   118→  return products.filter((p) => p.categoryId === categoryId);
+   119→   119→}
+   120→   120→export function getFeaturedProducts(featured: Product["featured"]) {
+   121→   121→  return products.filter((p) => p.featured === featured);
+   122→   122→}
+   123→   123→export function getRelatedProducts(product: Product, limit = 4) {
+   124→   124→  return products.filter((p) => p.id !== product.id && p.categoryId === product.categoryId).slice(0, limit);
+   125→   125→}
+   126→   126→
+   127→   127→// ===== Blog Posts (real from myflashfilebd.com) =====
+   128→   128→export type BlogPost = {
+   129→   129→  id: number;
+   130→   130→  title: string;
+   131→   131→  date: string;
+   132→   132→  author: string;
+   133→   133→  emoji: string;
+   134→   134→  gradient: string;
+   135→   135→  category: string;
+   136→   136→  excerpt: string;
+   137→   137→};
+   138→   138→
+   139→   139→export const blogPosts: BlogPost[] = [
+   140→   140→  { id: 1, title: "What Are Minase Watches Production Numbers Every Year? Complete Guide", date: "February 3, 2026", author: "lata akter", emoji: "⌚", gradient: "from-slate-600/30 to-zinc-600/20", category: "Watch", excerpt: "Minase is a boutique Japanese watch brand known for its exceptional craftsmanship and limited production numbers. In this complete guide, we explore Minase's annual production figures, what makes each timepiece unique, and why their limited output drives exclusivity and collector interest worldwide." },
+   141→   141→  { id: 2, title: "The Complete Guide to Antique Audemars Piguet Watches — History, Authentication, Value & Care", date: "February 1, 2026", author: "lata akter", emoji: "🕰️", gradient: "from-amber-600/30 to-yellow-700/20", category: "Watch", excerpt: "Antique Audemars Piguet watches represent some of the finest horological craftsmanship in history. This comprehensive guide covers their rich history dating back to 1875, how to authenticate vintage pieces, current market values, and expert tips for caring for these prized investments." },
+   142→   142→  { id: 3, title: "What Hand Does Your Watch Go On? The Complete Guide (2026)", date: "January 17, 2026", author: "lata akter", emoji: "🖐️", gradient: "from-blue-500/30 to-indigo-500/20", category: "Watch", excerpt: "Wondering which hand you should wear your watch on? This 2026 guide covers the traditional rules, cultural variations, practical considerations, and modern style preferences. Learn why most people wear watches on their non-dominant hand and when it's okay to break the rules." },
+   143→   143→];
+   144→   144→
+   145→   145→export function getBlogById(id: number) {
+   146→   146→  return blogPosts.find((p) => p.id === id);
+   147→   147→}
+   148→   148→
+   149→   149→// ===== About Page Content (from myflashfilebd.com/about) =====
+   150→   150→export const aboutContent = {
+   151→   151→  whoWeAre: {
+   152→   152→    title: "Who We Are",
+   153→   153→    body: "Welcome to Myflashfilebd.com — Bangladesh's trusted online destination for the latest gadgets, electronics, and accessories. We are a passionate team of tech enthusiasts dedicated to bringing you the best products at the most competitive prices across Bangladesh. From smartphones and laptops to smart watches, cameras, home appliances, and more — we carefully curate every product to ensure quality, reliability, and value for money.",
+   154→   154→  },
+   155→   155→  mission: {
+   156→   156→    title: "Our Mission",
+   157→   157→    body: "Our mission is simple: to make technology accessible and affordable for everyone in Bangladesh. We believe that every person deserves access to the latest tech without breaking the bank. That's why we work hard every day to offer genuine products, honest reviews, and unbeatable deals.",
+   158→   158→  },
+   159→   159→  whatWeOffer: {
+   160→   160→    title: "What We Offer",
+   161→   161→    intro: "At Myflashfilebd.com, you'll find a wide range of products, including:",
+   162→   162→    items: [
+   163→   163→      { emoji: "📱", title: "Mobile Phones & Accessories", desc: "Latest smartphones and phone accessories at the best price in BD" },
+   164→   164→      { emoji: "💻", title: "Laptops & Laptop Accessories", desc: "Top brands with warranty" },
+   165→   165→      { emoji: "⌚", title: "Watches", desc: "Smart watches, wrist watches from Casio, SKMEI, Colmi, Zeblaze, Mibro & more" },
+   166→   166→      { emoji: "📷", title: "Cameras", desc: "DSLR and action cameras, including GoPro" },
+   167→   167→      { emoji: "🏠", title: "Home Appliances", desc: "AC, washing machines, refrigerators & more" },
+   168→   168→      { emoji: "📟", title: "Tablets", desc: "Budget-friendly tablets for work and entertainment" },
+   169→   169→    ],
+   170→   170→  },
+   171→   171→  whyChooseUs: {
+   172→   172→    title: "Why Choose Us?",
+   173→   173→    items: [
+   174→   174→      { title: "100% Genuine Products", desc: "We source directly from trusted suppliers" },
+   175→   175→      { title: "Best Price Guarantee", desc: "We offer the most competitive prices in Bangladesh" },
+   176→   176→      { title: "Fast Delivery", desc: "Quick and reliable delivery across Bangladesh" },
+   177→   177→      { title: "Secure Payment", desc: "100% safe and secure payment methods" },
+   178→   178→      { title: "24/7 Customer Support", desc: "Our dedicated team is always ready to help" },
+   179→   179→      { title: "Easy Returns", desc: "Hassle-free return policy if there's any issue with your order" },
+   180→   180→    ],
+   181→   181→  },
+   182→   182→  blog: {
+   183→   183→    title: "Our Blog",
+   184→   184→    body: "Beyond shopping, we also run an informative blog where we publish in-depth product reviews, buying guides, tips & tricks, and the latest tech news. Our goal is to help you make smarter buying decisions.",
+   185→   185→  },
+   186→   186→  team: {
+   187→   187→    title: "Our Team",
+   188→   188→    body: "Myflashfilebd.com is run by a dedicated team of tech lovers based in Bangladesh. We are committed to continuously improving your shopping experience and bringing you the best the tech world has to offer.",
+   189→   189→  },
+   190→   190→  getInTouch: {
+   191→   191→    title: "Get In Touch",
+   192→   192→    body: "We'd love to hear from you! Whether you have a question about a product, need help with your order, or just want to say hello — we're here for you. Visit our Contact Page to reach us anytime.",
+   193→   193→  },
+   194→   194→  promise: {
+   195→   195→    title: "Our Promise",
+   196→   196→    body: "We are not just a store — we are your trusted tech partner. Every product we sell, every article we write, and every deal we offer is with one goal in mind: your satisfaction. Thank you for choosing Myflashfilebd.com — Your Ultimate Destination for the Latest Gadgets and Accessories.",
+   197→   197→  },
+   198→   198→};
+   199→   199→
+   200→   200→// ===== Contact Page Content (from myflashfilebd.com/contact) =====
+   201→   201→export const contactContent = {
+   202→   202→  heroTitle: "We'd Love to Hear From You!",
+   203→   203→  heroBody: "Have a question about a product? Need help with your order? Or want to say hello? Our friendly team at Myflashfilebd.com is always here to help you.",
+   204→   204→  getInTouchTitle: "Get In Touch",
+   205→   205→  getInTouchBody: "Please fill out the form below or reach us through any of the following:",
+   206→   206→  info: [
+   207→   207→    { label: "Email", value: siteInfo.email, icon: "Mail" },
+   208→   208→    { label: "Website", value: siteInfo.website, icon: "Globe" },
+   209→   209→    { label: "Location", value: siteInfo.location, icon: "MapPin" },
+   210→   210→    { label: "Support Hours", value: siteInfo.supportHours, icon: "Clock" },
+   211→   211→  ],
+   212→   212→  sections: [
+   213→   213→    { title: "For Order & Delivery Inquiries", body: "If you have placed an order and need an update, please have your Order ID ready when you contact us so we can assist you more quickly." },
+   214→   214→    { title: "For Product Inquiries", body: "Looking for a specific product or want to know more about a gadget before buying? Feel free to ask — our tech experts are happy to help you make the right choice." },
+   215→   215→    { title: "For Business & Partnership", body: "Interested in advertising, collaboration, or bulk orders? We'd love to explore opportunities together. Reach out to us via email, and our team will get back to you within 24–48 hours." },
+   216→   216→  ],
+   217→   217→  socialTitle: "Follow Us on Social Media",
+   218→   218→  socialBody: "Stay updated with the latest products, deals, and tech news:",
+   219→   219→  social: [
+   220→   220→    { label: "Facebook", icon: "📘" },
+   221→   221→    { label: "Instagram", icon: "📸" },
+   222→   222→    { label: "YouTube", icon: "▶️" },
+   223→   223→  ],
+   224→   224→  note: "We aim to respond to all inquiries within 24 hours on business days. I appreciate your patience!",
+   225→   225→};
+   226→   226→
+   227→   227→// ===== Legal Content (verbatim from myflashfilebd.com) =====
+   228→   228→export type LegalSection = { heading: string; body?: string; bullets?: string[] };
+   229→   229→export type LegalDoc = {
+   230→   230→  title: string;
+   231→   231→  lastUpdated: string;
+   232→   232→  intro?: string;
+   233→   233→  sections: LegalSection[];
+   234→   234→};
+   235→   235→
+   236→   236→export const legalContent: Record<string, LegalDoc> = {
+   237→   237→  privacy: {
+   238→   238→    title: "Privacy Policy",
+   239→   239→    lastUpdated: "March 2026",
+   240→   240→    intro: "Welcome to Myflashfilebd.com. Your privacy is extremely important to us. This Privacy Policy explains how we collect, use, and protect your personal information when you visit our website or make a purchase.",
+   241→   241→    sections: [
+   242→   242→      {
+   243→   243→        heading: "1. Information We Collect",
+   244→   244→        body: "When you visit Myflashfilebd.com, we may collect the following information:",
+   245→   245→        bullets: [
+   246→   246→          "Personal Information — Name, email address, phone number, and delivery address when you place an order or register an account",
+   247→   247→          "Payment Information — We do not store your payment details. All transactions are processed through secure, third-party payment gateways",
+   248→   248→          "Device & Usage Data — IP address, browser type, pages visited, and time spent on our site (collected automatically via cookies and analytics tools)",
+   249→   249→        ],
+   250→   250→      },
+   251→   251→      {
+   252→   252→        heading: "2. How We Use Your Information",
+   253→   253→        body: "We use the information we collect to:",
+   254→   254→        bullets: [
+   255→   255→          "Process and fulfill your orders",
+   256→   256→          "Send order confirmation and delivery updates",
+   257→   257→          "Respond to your customer service inquiries",
+   258→   258→          "Improve our website, products, and services",
+   259→   259→          "Send promotional offers and newsletters (only if you opt in)",
+   260→   260→          "Comply with legal obligations",
+   261→   261→        ],
+   262→   262→      },
+   263→   263→      {
+   264→   264→        heading: "3. Cookies",
+   265→   265→        body: "Myflashfilebd.com uses cookies to enhance your browsing experience. Cookies are small files stored on your device that help us: remember your preferences, understand how you use our site, show relevant advertisements via Google AdSense. You can control or disable cookies through your browser settings. However, disabling cookies may affect some features of our website.",
+   266→   266→      },
+   267→   267→      {
+   268→   268→        heading: "Google AdSense & Third-Party Cookies",
+   269→   269→        body: "We use Google AdSense to display advertisements on our site. Google may use cookies to serve ads based on your previous visits to our site or other websites. You can opt out of personalized advertising by visiting Google Ads Settings.",
+   270→   270→      },
+   271→   271→      {
+   272→   272→        heading: "4. Third-Party Services",
+   273→   273→        body: "We may share your information with trusted third parties only when necessary, including:",
+   274→   274→        bullets: [
+   275→   275→          "Payment processors — to complete your transactions",
+   276→   276→          "Delivery partners — to ship your orders",
+   277→   277→          "Google Analytics — to analyze website traffic",
+   278→   278→          "Google AdSense — to display relevant ads",
+   279→   279→        ],
+   280→   280→      },
+   281→   281→      {
+   282→   282→        heading: "5. Data Security",
+   283→   283→        body: "We take appropriate security measures to protect your personal information from unauthorized access, alteration, disclosure, or destruction. However, no method of internet transmission is 100% secure, and we cannot guarantee absolute security.",
+   284→   284→      },
+   285→   285→      {
+   286→   286→        heading: "6. Children's Privacy",
+   287→   287→        body: "Myflashfilebd.com is not directed at children under 13. We do not knowingly collect personal information from children. If you believe we have collected information from a child, please get in touch with us immediately.",
+   288→   288→      },
+   289→   289→      {
+   290→   290→        heading: "7. Your Rights",
+   291→   291→        body: "You have the right to:",
+   292→   292→        bullets: [
+   293→   293→          "Access the personal data we hold about you",
+   294→   294→          "Request correction of inaccurate data",
+   295→   295→          "Request deletion of your personal data",
+   296→   296→          "Opt out of marketing communications at any time",
+   297→   297→        ],
+   298→   298→      },
+   299→   299→      {
+   300→   300→        heading: "8. Changes to This Policy",
+   301→   301→        body: "We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated date. We encourage you to review this page periodically.",
+   302→   302→      },
+   303→   303→      {
+   304→   304→        heading: "9. Contact Us",
+   305→   305→        body: "If you have any questions about this Privacy Policy, please get in touch with us through our Contact Page.",
+   306→   306→      },
+   307→   307→    ],
+   308→   308→  },
+   309→   309→  dmca: {
+   310→   310→    title: "DMCA Policy",
+   311→   311→    lastUpdated: "March 2026",
+   312→   312→    intro: "Myflashfilebd.com respects the intellectual property rights of others and expects all users and content contributors to do the same. This DMCA (Digital Millennium Copyright Act) Policy explains how we handle copyright infringement claims related to content published on our website.",
+   313→   313→    sections: [
+   314→   314→      {
+   315→   315→        heading: "1. Our Commitment",
+   316→   316→        body: "We are committed to complying with the Digital Millennium Copyright Act (DMCA) and other applicable intellectual property laws. We will respond promptly to valid copyright infringement notices and take appropriate action, including removing or disabling access to infringing content.",
+   317→   317→      },
+   318→   318→      {
+   319→   319→        heading: "2. Reporting Copyright Infringement",
+   320→   320→        body: "If you believe that any content published on Myflashfilebd.com infringes upon your copyright, please submit a written DMCA Takedown Notice to us with the following information:",
+   321→   321→        bullets: [
+   322→   322→          "Your full legal name and contact information (email address, phone number, and mailing address)",
+   323→   323→          "A description of the copyrighted work that you claim has been infringed",
+   324→   324→          "The exact URL(s) on our website where the allegedly infringing content is located",
+   325→   325→          "A statement that you have a good faith belief that the use of the material is not authorized by the copyright owner, its agent, or the law",
+   326→   326→          "A statement that the information in your notice is accurate, and under penalty of perjury, that you are the copyright owner or authorized to act on behalf of the copyright owner",
+   327→   327→          "Your electronic or physical signature",
+   328→   328→        ],
+   329→   329→      },
+   330→   330→      {
+   331→   331→        heading: "3. Where to Send Your DMCA Notice",
+   332→   332→        body: "Please send your DMCA Takedown Notice to: Email: info@myflashfilebd.com | Website: www.myflashfilebd.com | Address: Dhaka, Bangladesh. We will acknowledge receipt of your notice and respond within 3–5 business days.",
+   333→   333→      },
+   334→   334→      {
+   335→   335→        heading: "4. What Happens After We Receive a Notice",
+   336→   336→        body: "Upon receiving a valid DMCA Takedown Notice, we will:",
+   337→   337→        bullets: [
+   338→   338→          "Review the complaint promptly and in good faith",
+   339→   339→          "Remove or disable access to the allegedly infringing content",
+   340→   340→          "Notify the user who posted the content about the takedown",
+   341→   341→          "Keep a record of the notice for our files",
+   342→   342→        ],
+   343→   343→      },
+   344→   344→      {
+   345→   345→        heading: "5. Counter-Notice",
+   346→   346→        body: "If you believe that content was removed from our website due to a mistake or misidentification, you may submit a Counter-Notice to us containing:",
+   347→   347→        bullets: [
+   348→   348→          "Your full name and contact information",
+   349→   349→          "Identification of the content that was removed and its original location",
+   350→   350→          "A statement under penalty of perjury that you have a good faith belief that the content was removed as a result of a mistake or misidentification",
+   351→   351→          "Your consent to the jurisdiction of the courts of Bangladesh",
+   352→   352→          "Your physical or electronic signature",
+   353→   353→        ],
+   354→   354→      },
+   355→   355→      {
+   356→   356→        heading: "6. Repeat Infringers",
+   357→   357→        body: "Myflashfilebd.com has a strict policy against repeat copyright infringers. We reserve the right to permanently ban any user or contributor who repeatedly infringes on the intellectual property rights of others.",
+   358→   358→      },
+   359→   359→      {
+   360→   360→        heading: "7. Original Content Policy",
+   361→   361→        body: "All blog articles, product descriptions, images, and other content published by Myflashfilebd.com are either: Created by our in-house content team, Licensed for use from authorized sources, or Used under fair use principles with proper attribution. We do not intentionally publish content that violates any copyright laws.",
+   362→   362→      },
+   363→   363→      {
+   364→   364→        heading: "8. Image & Media Credits",
+   365→   365→        body: "Some images on our website may be sourced from product manufacturers, official brand websites, or royalty-free image platforms. If you believe any image on our site violates your copyright, please get in touch with us immediately, and we will take prompt action.",
+   366→   366→      },
+   367→   367→      {
+   368→   368→        heading: "9. No Legal Advice",
+   369→   369→        body: "This DMCA Policy is provided for informational purposes only and does not constitute legal advice. If you have specific legal concerns, we recommend consulting a qualified legal professional.",
+   370→   370→      },
+   371→   371→      {
+   372→   372→        heading: "10. Changes to This Policy",
+   373→   373→        body: "We reserve the right to modify this DMCA Policy at any time. Changes will be posted on this page with an updated date.",
+   374→   374→      },
+   375→   375→      {
+   376→   376→        heading: "11. Contact Us",
+   377→   377→        body: "For any copyright-related concerns or DMCA notices, please get in touch with us via our Contact Page or email us directly at info@myflashfilebd.com.",
+   378→   378→      },
+   379→   379→    ],
+   380→   380→  },
+   381→   381→  disclaimer: {
+   382→   382→    title: "Disclaimer",
+   383→   383→    lastUpdated: "March 2026",
+   384→   384→    intro: "Thank you for visiting Myflashfilebd.com. Please read this disclaimer carefully before using our website.",
+   385→   385→    sections: [
+   386→   386→      {
+   387→   387→        heading: "1. General Information",
+   388→   388→        body: "The information provided on Myflashfilebd.com is for general informational and e-commerce purposes only. While we make every effort to keep the information accurate and up to date, we make no warranties or representations of any kind — express or implied — about the completeness, accuracy, reliability, or suitability of the information, products, or services found on this website.",
+   389→   389→      },
+   390→   390→      {
+   391→   391→        heading: "2. Product Prices & Availability",
+   392→   392→        bullets: [
+   393→   393→          "All prices listed on our website are in Bangladeshi Taka (BDT) and are subject to change without prior notice",
+   394→   394→          "Product availability is subject to stock and may change at any time",
+   395→   395→          "We reserve the right to cancel any order in the event of a pricing error or stock unavailability",
+   396→   396→          "Product images are for illustrative purposes only and may slightly differ from the actual product",
+   397→   397→        ],
+   398→   398→      },
+   399→   399→      {
+   400→   400→        heading: "3. Product Reviews & Blog Content",
+   401→   401→        bullets: [
+   402→   402→          "Reviews and blog articles published on Myflashfilebd.com are based on our own research and experience",
+   403→   403→          "We strive to provide honest and unbiased content to help users make informed decisions",
+   404→   404→          "Some blog posts may contain affiliate links or sponsored content — this will always be disclosed clearly",
+   405→   405→        ],
+   406→   406→      },
+   407→   407→      {
+   408→   408→        heading: "4. Third-Party Links",
+   409→   409→        body: "Our website may contain links to third-party websites for your convenience and reference. These links do not signify our endorsement of those websites. We have no control over the content of those sites and accept no responsibility for them or for any loss or damage that may arise from your use of them.",
+   410→   410→      },
+   411→   411→      {
+   412→   412→        heading: "5. Google AdSense Advertising",
+   413→   413→        body: "Myflashfilebd.com participates in the Google AdSense program. Google serves advertisements on our site and may use your browsing history or interests. We are not responsible for the content of these advertisements. For more information, please visit Google's Privacy Policy.",
+   414→   414→      },
+   415→   415→      {
+   416→   416→        heading: "6. Limitation of Liability",
+   417→   417→        body: "Myflashfilebd.com and its team members shall not be held liable for:",
+   418→   418→        bullets: [
+   419→   419→          "Any direct or indirect loss arising from the use of our website",
+   420→   420→          "Errors or omissions in product descriptions or pricing",
+   421→   421→          "Delays in delivery caused by third-party logistics partners",
+   422→   422→          "Any technical issues, downtime, or data loss",
+   423→   423→        ],
+   424→   424→      },
+   425→   425→      {
+   426→   426→        heading: "7. Intellectual Property",
+   427→   427→        body: "All content on Myflashfilebd.com — including text, images, logos, and graphics — is the property of Myflashfilebd.com unless otherwise stated. Unauthorized use, reproduction, or distribution of any content from this site is strictly prohibited.",
+   428→   428→      },
+   429→   429→      {
+   430→   430→        heading: "8. Changes to This Disclaimer",
+   431→   431→        body: "We reserve the right to update or modify this disclaimer at any time without prior notice. Your continued use of the website after any changes constitutes your acceptance of the revised disclaimer.",
+   432→   432→      },
+   433→   433→      {
+   434→   434→        heading: "9. Contact Us",
+   435→   435→        body: "If you have any questions or concerns about this disclaimer, please get in touch with us through our Contact Page.",
+   436→   436→      },
+   437→   437→    ],
+   438→   438→  },
+   439→   439→};
+   440→   440→
+   441→   441→export function formatPrice(n: number) {
+   442→   442→  return n.toLocaleString("en-US");
+   443→   443→}
+   444→   444→
